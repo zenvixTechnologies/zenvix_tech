@@ -1,7 +1,7 @@
 import { absoluteUrl, site, siteUrl } from "./siteConfig";
 
 export const siteDescription =
-  "Zenvix is a premium web development agency building high-performance websites, web apps and mobile apps with intuitive UI/UX design.";
+  "Zenvix Tech Solutions is a premium web development agency building high-performance websites, web apps and mobile apps with intuitive UI/UX design.";
 
 /** Adds a canonical link only when the production origin is configured. */
 export const canonical = (path) => (siteUrl ? { alternates: { canonical: path } } : {});

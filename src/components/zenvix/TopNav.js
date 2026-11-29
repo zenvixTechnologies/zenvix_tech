@@ -146,14 +146,14 @@ export default function TopNav() {
             className="shell grid h-[var(--header-h)] grid-cols-[1fr_auto] items-center gap-4 lg:grid-cols-[1fr_auto_1fr]"
           >
             <Link
-              aria-label="Zenvix home"
+              aria-label="Zenvix Tech Solutions home"
               className="flex w-fit items-center gap-3"
               href={homeHref}
               onClick={closeMenu}
             >
               <ZenvixLogo placement="nav" priority />
               <span className="hidden font-display text-[0.95rem] font-bold uppercase tracking-[0.22em] sm:inline">
-                Zenvix
+                Zenvix Tech Solutions
               </span>
             </Link>
 

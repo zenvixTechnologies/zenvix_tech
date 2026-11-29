@@ -158,7 +158,7 @@ export const portfolioProjects = [
     alt: "Standard Pile Foundation homepage featuring soil investigation services with a blue overlay and construction background",
     tags: ["Engineering Website", "Next.js", "Dynamic Projects", "SEO"],
     overview:
-      "This case study is designed to reflect the polished feel of the live website while fitting naturally into the Zenvix portfolio experience. It highlights brand credibility, structured service communication, project discovery, and lead generation in a balanced way.",
+      "This case study is designed to reflect the polished feel of the live website while fitting naturally into the Zenvix Tech Solutions portfolio experience. It highlights brand credibility, structured service communication, project discovery, and lead generation in a balanced way.",
     notes: [
       {
         label: "Visual Direction",

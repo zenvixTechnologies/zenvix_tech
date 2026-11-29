@@ -1,6 +1,7 @@
 // Single source of truth for brand + contact details used across the site.
 export const site = {
-  name: "Zenvix",
+  name: "Zenvix Tech Solutions",
+  shortName: "Zenvix",
   tagline: ["Design", "Develop", "Deliver"],
   signature: "Engineered for the Digital Aurora.",
   email: "zenvix2026@gmail.com",

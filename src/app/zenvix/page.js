@@ -3,7 +3,7 @@ import ZenvixPage from "@/components/zenvix/ZenvixPage";
 
 // /zenvix renders the same page as /, so both point search engines at /.
 export const metadata = {
-  title: { absolute: "Zenvix | Premium Web Development & UI/UX Agency" },
+  title: { absolute: "Zenvix Tech Solutions | Premium Web Development & UI/UX Agency" },
   ...canonical("/"),
 };
 

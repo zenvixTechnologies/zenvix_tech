@@ -10,7 +10,7 @@ import { ease } from "./motionPresets";
 import { navItems, sectionHref, site, whatsappLink } from "./siteConfig";
 import ZenvixLogo from "./ZenvixLogo";
 
-const wordmark = site.name.toUpperCase().split("");
+const wordmark = site.shortName.toUpperCase().split("");
 
 function scrollToTop() {
   const lenis = getLenis();
@@ -108,7 +108,7 @@ export default function Footer() {
 
         <div className="flex flex-col gap-4 border-t border-line py-6 text-sm text-muted sm:flex-row sm:items-center sm:justify-between">
           {/* Year is baked in at build time; avoid a hydration warning if the build predates New Year. */}
-          <p suppressHydrationWarning>© {year} Zenvix. {site.signature}</p>
+          <p suppressHydrationWarning>© {year} Zenvix Tech Solutions. {site.signature}</p>
           <p className="label">{site.tagline.join(" • ")}</p>
           <button
             className="roll-trigger inline-flex items-center gap-2 self-start font-semibold text-fg sm:self-auto"

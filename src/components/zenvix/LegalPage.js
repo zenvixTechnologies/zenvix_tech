@@ -124,7 +124,7 @@ export default function LegalPage({ eyebrow, title, intro, sections, related, up
                     </a>
                     <a
                       className="link-line text-sm text-silver transition-colors hover:text-fg"
-                      href={whatsappLink(`Hi Zenvix, I have a question about your ${title}.`)}
+                      href={whatsappLink(`Hi Zenvix Tech Solutions, I have a question about your ${title}.`)}
                       rel="noopener noreferrer"
                       target="_blank"
                     >

@@ -94,7 +94,7 @@ export default function ContactSection() {
       setFormData((current) =>
         current.message.trim()
           ? current
-          : { ...current, message: `Hi Zenvix, I'm interested in ${event.detail}. ` },
+          : { ...current, message: `Hi Zenvix Tech Solutions, I'm interested in ${event.detail}. ` },
       );
     };
     window.addEventListener("zenvix:service", onService);

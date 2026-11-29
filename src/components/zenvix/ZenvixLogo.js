@@ -14,7 +14,7 @@ export default function ZenvixLogo({ placement = "nav", className = "", priority
   return (
     <span className={`relative block overflow-hidden ${sizes[placement]} ${className}`}>
       <Image
-        alt="Zenvix logo"
+        alt="Zenvix Tech Solutions logo"
         className="scale-[1.42] object-contain"
         draggable="false"
         fill

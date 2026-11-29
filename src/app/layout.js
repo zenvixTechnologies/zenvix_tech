@@ -26,7 +26,7 @@ const instrument = Instrument_Serif({
   display: "swap",
 });
 
-const defaultTitle = "Zenvix | Premium Web Development & UI/UX Agency";
+const defaultTitle = "Zenvix Tech Solutions | Premium Web Development & UI/UX Agency";
 
 export const metadata = {
   ...(siteUrl && { metadataBase: new URL(siteUrl) }),
@@ -47,7 +47,7 @@ export const metadata = {
     locale: "en_US",
     title: defaultTitle,
     description: siteDescription,
-    ...(siteUrl && { images: [{ url: "/zenvix/logo.png", width: 1024, height: 1024, alt: "Zenvix logo" }] }),
+    ...(siteUrl && { images: [{ url: "/zenvix/logo.png", width: 1024, height: 1024, alt: "Zenvix Tech Solutions logo" }] }),
   },
   twitter: {
     card: "summary",

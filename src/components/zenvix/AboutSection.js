@@ -32,7 +32,7 @@ export default function AboutSection() {
           />
           <Reveal stagger className="mt-10 space-y-10">
             <RevealItem as="p" className="text-lead max-w-xl text-silver">
-              Zenvix is a boutique collective of developers, designers, and
+              Zenvix Tech Solutions is a boutique collective of developers, designers, and
               strategists. We don&apos;t just build websites; we engineer digital
               ecosystems that pulse with life. Our mission is to bridge the gap
               between imagination and execution.

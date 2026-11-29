@@ -62,7 +62,7 @@ export default function WhatsAppButton() {
 
   const shown = ready && !suppressed;
   const whatsappUrl = whatsappLink(
-    "Hello Zenvix! I'm interested in your services and would like to discuss a project.",
+    "Hello Zenvix Tech Solutions! I'm interested in your services and would like to discuss a project.",
   );
 
   return (
