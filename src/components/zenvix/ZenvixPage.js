@@ -27,7 +27,7 @@ const portfolioCards = portfolioProjects.map(toPortfolioCard);
 const showcaseShots = {
   left: toShot(portfolioProjectsBySlug["vk-accountancy"]),
   center: toShot(portfolioProjectsBySlug["oppam-care"]),
-  right: toShot(portfolioProjectsBySlug["standard-pile-foundation"]),
+  right: toShot(portfolioProjectsBySlug["mandm-collections"]),
 };
 
 // Below-the-fold sections are code-split; their placeholders reserve space to avoid layout shift.

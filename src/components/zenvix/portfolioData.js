@@ -1,4 +1,7 @@
+import { mandmCollections } from "./caseStudies/mandmCollections";
+
 export const portfolioProjects = [
+  mandmCollections,
   {
     slug: "vk-accountancy",
     eyebrow: "EdTech & LMS Platform",

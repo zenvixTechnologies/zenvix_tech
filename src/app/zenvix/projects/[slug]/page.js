@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import CaseStudySections from "@/components/zenvix/CaseStudySections";
 import Footer from "@/components/zenvix/Footer";
 import Icon from "@/components/zenvix/Icon";
 import JsonLd from "@/components/zenvix/JsonLd";
@@ -109,6 +110,14 @@ export default async function ProjectDetailsPage({ params }) {
 
             <p className="label mb-6 text-violet">{`{${project.eyebrow}}`}</p>
             <EnterText as="h1" className="font-display text-huge font-bold" text={project.title} />
+            {project.subtitle ? (
+              <p
+                className="enter-rise mt-6 max-w-3xl font-serif text-[clamp(1.6rem,3.2vw,3rem)] italic leading-[1.1] tracking-[-0.02em] text-silver"
+                style={{ "--d": "0.1s", "--rise": "30px" }}
+              >
+                {project.subtitle}
+              </p>
+            ) : null}
 
             {/* Above the fold: CSS entrance (no hydration wait), same motion as <Reveal stagger>. */}
             <div className="mt-12 grid gap-10 border-t border-line pt-8 md:mt-16 md:grid-cols-12">
@@ -126,20 +135,36 @@ export default async function ProjectDetailsPage({ params }) {
                     <dd className="text-right">{project.routeInfo.value}</dd>
                   </div>
                 </dl>
-                <a
-                  className="group relative inline-flex items-center gap-3 overflow-hidden rounded-full bg-fg py-2 pl-6 pr-2 font-display font-bold text-ink"
-                  href={project.liveUrl}
-                  rel="noopener noreferrer"
-                  target="_blank"
-                >
-                  <span className="absolute inset-0 translate-y-full rounded-full bg-gradient-to-r from-violet to-blue transition-transform duration-700 ease-[var(--ease-out-expo)] group-hover:translate-y-0" />
-                  <span className="relative transition-colors duration-500 group-hover:text-white">
-                    View Live Website
-                  </span>
-                  <span className="relative flex h-10 w-10 items-center justify-center rounded-full bg-ink text-fg transition-transform duration-500 group-hover:rotate-45">
-                    <Icon name="arrow_outward" />
-                  </span>
-                </a>
+                <div className="flex flex-wrap gap-3">
+                  <a
+                    className="group relative inline-flex items-center gap-3 overflow-hidden rounded-full bg-fg py-2 pl-6 pr-2 font-display font-bold text-ink"
+                    href={project.liveUrl}
+                    rel="noopener noreferrer"
+                    target="_blank"
+                  >
+                    <span className="absolute inset-0 translate-y-full rounded-full bg-gradient-to-r from-violet to-blue transition-transform duration-700 ease-[var(--ease-out-expo)] group-hover:translate-y-0" />
+                    <span className="relative transition-colors duration-500 group-hover:text-white">
+                      {project.liveCtaLabel ?? "View Live Website"}
+                    </span>
+                    <span className="relative flex h-10 w-10 items-center justify-center rounded-full bg-ink text-fg transition-transform duration-500 group-hover:rotate-45">
+                      <Icon name="arrow_outward" />
+                    </span>
+                  </a>
+                  {project.caseStudy ? (
+                    <a
+                      className="roll-trigger group inline-flex items-center gap-3 rounded-full border border-line py-2 pl-6 pr-2 font-display font-bold text-fg transition-colors hover:border-white/30"
+                      href="#overview"
+                    >
+                      <span className="roll">
+                        <span>Explore Project</span>
+                        <span aria-hidden="true">Explore Project</span>
+                      </span>
+                      <span className="flex h-10 w-10 items-center justify-center rounded-full border border-line transition-transform duration-500 group-hover:translate-y-0.5">
+                        <Icon name="arrow_down" />
+                      </span>
+                    </a>
+                  ) : null}
+                </div>
               </div>
             </div>
           </div>
@@ -159,146 +184,153 @@ export default async function ProjectDetailsPage({ params }) {
           </div>
         </section>
 
-        {/* Stats */}
-        <section aria-label="Key facts" className="shell py-16 md:py-24">
-          <Reveal as="dl" className="grid divide-y divide-line border-y border-line sm:grid-cols-3 sm:divide-x sm:divide-y-0 max-md:grid-cols-3 max-md:divide-x max-md:divide-y-0" stagger>
-            {project.stats.map((stat) => (
-              <RevealItem className="flex flex-col-reverse gap-3 px-0 py-8 sm:px-8 sm:first:pl-0 max-md:gap-2 max-md:px-3 max-md:py-6 max-md:first:pl-0 max-md:last:pr-0" key={stat.label}>
-                <dt className="label text-muted max-md:text-[0.6rem] max-md:tracking-[0.1em]">{stat.label}</dt>
-                <dd className="font-display text-big font-bold max-md:text-[1.3rem] max-md:leading-tight">{stat.value}</dd>
-              </RevealItem>
-            ))}
-          </Reveal>
-        </section>
+        {project.caseStudy ? (
+          <CaseStudySections project={project} />
+        ) : (
+          <>
+            {/* Stats */}
+            <section aria-label="Key facts" className="shell py-16 md:py-24">
+              <Reveal as="dl" className="grid divide-y divide-line border-y border-line sm:grid-cols-3 sm:divide-x sm:divide-y-0 max-md:grid-cols-3 max-md:divide-x max-md:divide-y-0" stagger>
+                {project.stats.map((stat) => (
+                  <RevealItem className="flex flex-col-reverse gap-3 px-0 py-8 sm:px-8 sm:first:pl-0 max-md:gap-2 max-md:px-3 max-md:py-6 max-md:first:pl-0 max-md:last:pr-0" key={stat.label}>
+                    <dt className="label text-muted max-md:text-[0.6rem] max-md:tracking-[0.1em]">{stat.label}</dt>
+                    <dd className="font-display text-big font-bold max-md:text-[1.3rem] max-md:leading-tight">{stat.value}</dd>
+                  </RevealItem>
+                ))}
+              </Reveal>
+            </section>
 
-        {/* Summary */}
-        <section className="shell grid gap-10 py-16 md:grid-cols-12 md:py-24">
-          <div className="md:col-span-4">
-            <div className="md:sticky md:top-32">
-              <SectionLabel index={1}>Project Summary</SectionLabel>
-            </div>
-          </div>
-          <div className="md:col-span-8">
-            <Reveal as="p" className="font-display text-[clamp(1.35rem,2.4vw,2.25rem)] font-medium leading-[1.3] tracking-[-0.02em] max-md:text-[1.2rem] max-md:leading-[1.45]">
-              {project.summary}
-            </Reveal>
-            <Reveal className="mt-10 flex flex-wrap gap-2">
-              {project.tags.map((tag) => (
-                <span className="rounded-full border border-violet/30 bg-violet/10 px-4 py-2 text-xs font-medium text-violet" key={tag}>
-                  {tag}
-                </span>
-              ))}
-            </Reveal>
-          </div>
-        </section>
-
-        {/* Notes */}
-        <section className="shell py-16 md:py-24">
-          <Reveal className="grid gap-10 md:grid-cols-3 md:gap-8" stagger>
-            {project.notes.map((detail, index) => (
-              <RevealItem className="border-t border-line pt-6" key={detail.label}>
-                <span className="label text-violet">{`{0${index + 1}}`}</span>
-                <h2 className="mt-4 font-display text-2xl font-bold tracking-[-0.02em]">{detail.label}</h2>
-                <p className="mt-3 leading-relaxed text-muted">{detail.value}</p>
-              </RevealItem>
-            ))}
-          </Reveal>
-        </section>
-
-        {/* Focus areas + pages */}
-        <section className="shell grid gap-16 py-16 md:grid-cols-2 md:gap-12 md:py-24">
-          <div>
-            <SectionLabel index={2}>Scope</SectionLabel>
-            <h2 className="mb-8 mt-4 font-display text-3xl font-bold tracking-[-0.03em] md:text-4xl">Core Focus Areas</h2>
-            <NumberedList items={project.businessAreas} />
-          </div>
-          <div>
-            <SectionLabel index={3}>Structure</SectionLabel>
-            <h2 className="mb-8 mt-4 font-display text-3xl font-bold tracking-[-0.03em] md:text-4xl">Main Pages</h2>
-            <NumberedList items={project.pages} />
-          </div>
-        </section>
-
-        {/* Features — paper band */}
-        <section className="my-16 rounded-[var(--radius-section)] bg-paper py-20 text-ink md:my-24 md:py-32">
-          <div className="shell">
-            <div className="mb-12 grid gap-6 md:mb-20 md:grid-cols-12 md:items-end">
-              <div className="md:col-span-8">
-                <p className="label text-muted-dark">(04) — Features</p>
-                <SplitText as="h2" className="mt-4 font-display text-big font-bold" text="Portfolio Feature List" />
+            {/* Summary */}
+            <section className="shell grid gap-10 py-16 md:grid-cols-12 md:py-24">
+              <div className="md:col-span-4">
+                <div className="md:sticky md:top-32">
+                  <SectionLabel index={1}>Project Summary</SectionLabel>
+                </div>
               </div>
-              <p className="label text-muted-dark md:col-span-4 md:justify-self-end">
-                ({String(project.features.length).padStart(2, "0")})
-              </p>
-            </div>
-            <Reveal as="ol" className="grid border-t border-line-dark md:grid-cols-2 md:gap-x-12" stagger>
-              {project.features.map((feature, index) => (
-                <RevealItem
-                  as="li"
-                  className="group flex gap-5 border-b border-line-dark py-5"
-                  key={feature}
-                >
-                  <span className="label w-8 shrink-0 pt-1 text-violet-deep">{String(index + 1).padStart(2, "0")}</span>
-                  <span className="leading-relaxed transition-transform duration-500 group-hover:translate-x-1">{feature}</span>
-                </RevealItem>
-              ))}
-            </Reveal>
-          </div>
-        </section>
-
-        {/* Categories + architecture */}
-        <section className="shell grid gap-16 py-16 md:grid-cols-12 md:gap-10 md:py-24">
-          <div className="md:col-span-6">
-            <SectionLabel index={5}>Project Categories</SectionLabel>
-            <Reveal as="ul" className="mt-8" stagger>
-              {project.projectCategories.map((category) => (
-                <RevealItem
-                  as="li"
-                  className="border-b border-line py-4 font-display text-[clamp(1.4rem,2.6vw,2.4rem)] font-semibold leading-tight tracking-[-0.03em]"
-                  key={category}
-                >
-                  {category}
-                </RevealItem>
-              ))}
-            </Reveal>
-          </div>
-          <Reveal className="md:col-span-5 md:col-start-8 md:self-end">
-            <div className="rounded-[var(--radius-card)] border border-line bg-ink-soft p-6 sm:p-8">
-              <p className="label text-violet">{project.routeInfo.title}</p>
-              <p className="mt-5 rounded-lg border border-line bg-ink px-4 py-3 font-mono text-sm text-fg">
-                <span className="text-violet">→ </span>
-                {project.routeInfo.value}
-              </p>
-              <p className="mt-5 text-sm leading-relaxed text-muted">{project.routeInfo.description}</p>
-            </div>
-          </Reveal>
-        </section>
-
-        {/* Technologies */}
-        <section className="shell py-16 md:py-24">
-          <SectionLabel index={6}>Stack</SectionLabel>
-          <SplitText as="h2" className="mt-4 font-display text-big font-bold" text="Used Technologies" />
-          <Reveal as="dl" className="mt-12 border-t border-line md:mt-16" stagger>
-            {project.technologies.map((group) => (
-              <RevealItem
-                className="grid gap-4 border-b border-line py-6 md:grid-cols-12 md:items-center"
-                key={group.label}
-              >
-                <dt className="font-display text-lg font-bold md:col-span-4">{group.label}</dt>
-                <dd className="flex flex-wrap gap-2 md:col-span-8">
-                  {group.items.map((item) => (
-                    <span
-                      className="rounded-full border border-line px-3 py-1.5 text-xs text-silver transition-colors hover:border-violet/50 hover:text-fg"
-                      key={item}
-                    >
-                      {item}
+              <div className="md:col-span-8">
+                <Reveal as="p" className="font-display text-[clamp(1.35rem,2.4vw,2.25rem)] font-medium leading-[1.3] tracking-[-0.02em] max-md:text-[1.2rem] max-md:leading-[1.45]">
+                  {project.summary}
+                </Reveal>
+                <Reveal className="mt-10 flex flex-wrap gap-2">
+                  {project.tags.map((tag) => (
+                    <span className="rounded-full border border-violet/30 bg-violet/10 px-4 py-2 text-xs font-medium text-violet" key={tag}>
+                      {tag}
                     </span>
                   ))}
-                </dd>
-              </RevealItem>
-            ))}
-          </Reveal>
-        </section>
+                </Reveal>
+              </div>
+            </section>
+
+            {/* Notes */}
+            <section className="shell py-16 md:py-24">
+              <Reveal className="grid gap-10 md:grid-cols-3 md:gap-8" stagger>
+                {project.notes.map((detail, index) => (
+                  <RevealItem className="border-t border-line pt-6" key={detail.label}>
+                    <span className="label text-violet">{`{0${index + 1}}`}</span>
+                    <h2 className="mt-4 font-display text-2xl font-bold tracking-[-0.02em]">{detail.label}</h2>
+                    <p className="mt-3 leading-relaxed text-muted">{detail.value}</p>
+                  </RevealItem>
+                ))}
+              </Reveal>
+            </section>
+
+            {/* Focus areas + pages */}
+            <section className="shell grid gap-16 py-16 md:grid-cols-2 md:gap-12 md:py-24">
+              <div>
+                <SectionLabel index={2}>Scope</SectionLabel>
+                <h2 className="mb-8 mt-4 font-display text-3xl font-bold tracking-[-0.03em] md:text-4xl">Core Focus Areas</h2>
+                <NumberedList items={project.businessAreas} />
+              </div>
+              <div>
+                <SectionLabel index={3}>Structure</SectionLabel>
+                <h2 className="mb-8 mt-4 font-display text-3xl font-bold tracking-[-0.03em] md:text-4xl">Main Pages</h2>
+                <NumberedList items={project.pages} />
+              </div>
+            </section>
+
+            {/* Features — paper band */}
+            <section className="my-16 rounded-[var(--radius-section)] bg-paper py-20 text-ink md:my-24 md:py-32">
+              <div className="shell">
+                <div className="mb-12 grid gap-6 md:mb-20 md:grid-cols-12 md:items-end">
+                  <div className="md:col-span-8">
+                    <p className="label text-muted-dark">(04) — Features</p>
+                    <SplitText as="h2" className="mt-4 font-display text-big font-bold" text="Portfolio Feature List" />
+                  </div>
+                  <p className="label text-muted-dark md:col-span-4 md:justify-self-end">
+                    ({String(project.features.length).padStart(2, "0")})
+                  </p>
+                </div>
+                <Reveal as="ol" className="grid border-t border-line-dark md:grid-cols-2 md:gap-x-12" stagger>
+                  {project.features.map((feature, index) => (
+                    <RevealItem
+                      as="li"
+                      className="group flex gap-5 border-b border-line-dark py-5"
+                      key={feature}
+                    >
+                      <span className="label w-8 shrink-0 pt-1 text-violet-deep">{String(index + 1).padStart(2, "0")}</span>
+                      <span className="leading-relaxed transition-transform duration-500 group-hover:translate-x-1">{feature}</span>
+                    </RevealItem>
+                  ))}
+                </Reveal>
+              </div>
+            </section>
+
+            {/* Categories + architecture */}
+            <section className="shell grid gap-16 py-16 md:grid-cols-12 md:gap-10 md:py-24">
+              <div className="md:col-span-6">
+                <SectionLabel index={5}>Project Categories</SectionLabel>
+                <Reveal as="ul" className="mt-8" stagger>
+                  {project.projectCategories.map((category) => (
+                    <RevealItem
+                      as="li"
+                      className="border-b border-line py-4 font-display text-[clamp(1.4rem,2.6vw,2.4rem)] font-semibold leading-tight tracking-[-0.03em]"
+                      key={category}
+                    >
+                      {category}
+                    </RevealItem>
+                  ))}
+                </Reveal>
+              </div>
+              <Reveal className="md:col-span-5 md:col-start-8 md:self-end">
+                <div className="rounded-[var(--radius-card)] border border-line bg-ink-soft p-6 sm:p-8">
+                  <p className="label text-violet">{project.routeInfo.title}</p>
+                  <p className="mt-5 rounded-lg border border-line bg-ink px-4 py-3 font-mono text-sm text-fg">
+                    <span className="text-violet">→ </span>
+                    {project.routeInfo.value}
+                  </p>
+                  <p className="mt-5 text-sm leading-relaxed text-muted">{project.routeInfo.description}</p>
+                </div>
+              </Reveal>
+            </section>
+
+            {/* Technologies */}
+            <section className="shell py-16 md:py-24">
+              <SectionLabel index={6}>Stack</SectionLabel>
+              <SplitText as="h2" className="mt-4 font-display text-big font-bold" text="Used Technologies" />
+              <Reveal as="dl" className="mt-12 border-t border-line md:mt-16" stagger>
+                {project.technologies.map((group) => (
+                  <RevealItem
+                    className="grid gap-4 border-b border-line py-6 md:grid-cols-12 md:items-center"
+                    key={group.label}
+                  >
+                    <dt className="font-display text-lg font-bold md:col-span-4">{group.label}</dt>
+                    <dd className="flex flex-wrap gap-2 md:col-span-8">
+                      {group.items.map((item) => (
+                        <span
+                          className="rounded-full border border-line px-3 py-1.5 text-xs text-silver transition-colors hover:border-violet/50 hover:text-fg"
+                          key={item}
+                        >
+                          {item}
+                        </span>
+                      ))}
+                    </dd>
+                  </RevealItem>
+                ))}
+              </Reveal>
+            </section>
+
+          </>
+        )}
 
         {/* Live experience */}
         <section className="shell py-16 md:py-24">
@@ -309,7 +341,7 @@ export default async function ProjectDetailsPage({ params }) {
             />
             <div className="relative grid gap-12 md:grid-cols-12">
               <div className="md:col-span-6">
-                <p className="label text-white/70">Live Experience</p>
+                <p className="label text-white/70">{project.liveExperience.label ?? "Live Experience"}</p>
                 <h2 className="mt-4 font-display text-big font-bold">{project.liveExperience.title}</h2>
                 <p className="mt-6 max-w-lg leading-relaxed text-white/80">{project.liveExperience.summary}</p>
                 <a

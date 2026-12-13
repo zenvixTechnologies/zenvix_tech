@@ -132,8 +132,8 @@ export default function PortfolioSection({ projects }) {
             <SplitText as="h2" className="font-display text-huge font-bold" text="Our clients" />
           </div>
           <p className="text-lead max-w-sm text-muted md:col-span-4 md:justify-self-end">
-            Real products shipped for real businesses — from EdTech platforms and
-            news media to engineering brands and home-care services.
+            Real products shipped for real businesses — from e-commerce and EdTech
+            platforms to news media, engineering brands and home-care services.
           </p>
         </div>
 
